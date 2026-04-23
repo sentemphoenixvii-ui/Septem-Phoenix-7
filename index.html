@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Septem Phoenix 🐦‍🔥🔮 VII</title>
+    <style>
+        :root {
+            --bg-color: #0c0c12;
+            --card-bg: #161621;
+            --primary-color: #5c249a;
+            --secondary-color: #f7d05e;
+            --text-color: #ffffff;
+            --text-muted: #abb1b8;
+            --accent: #2c974b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gold-gradient: linear-gradient(135deg, #f7d05e 0%, #d4af37 100%);
+        }
+
+        body.light-mode {
+            --bg-color: #f3f3f7;
+            --card-bg: #ffffff;
+            --text-color: #1a1a2e;
+            --text-muted: #5a5a70;
+            --glass: rgba(0, 0, 0, 0.05);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+
+        /* TELA DE ABERTURA */
+        #splash-screen {
+            position: fixed; inset: 0; background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000;
+        }
+
+        .splash-text {
+            font-size: clamp(3rem, 12vw, 6rem);
+            animation: pulse-phoenix 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px var(--primary-color));
+        }
+
+        @keyframes pulse-phoenix {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 30px var(--secondary-color)); }
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        #app-content { 
+            opacity: 0; display: none; width: 100%; max-width: 800px; 
+            padding: 20px; animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        header {
+            text-align: center; padding: 60px 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        .watermark {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 15vw; font-weight: 900; color: var(--secondary-color);
+            opacity: 0.03; pointer-events: none; z-index: -1;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px; margin: 40px 0 20px;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass);
+            border-radius: 20px; padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative; overflow: hidden;
+        }
+
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--primary-color);
+        }
+
+        /* CARD DE GARANTIA (ESTILO ESPECIAL) */
+        .card-guarantee {
+            border: 1px solid var(--secondary-color);
+            background: linear-gradient(145deg, var(--card-bg), rgba(92, 36, 154, 0.1));
+        }
+        
+        .card-guarantee::before { background: var(--secondary-color); }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+        }
+
+        .btn {
+            display: block; width: 100%; padding: 18px; margin: 15px 0;
+            border-radius: 12px; text-align: center; text-decoration: none;
+            font-weight: bold; font-size: 1rem; border: none; cursor: pointer;
+        }
+
+        .btn-schedule { background: linear-gradient(90deg, var(--primary-color), #8e24aa); color: white; }
+        .btn-pay { background: var(--accent); color: white; }
+
+        .theme-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 1001;
+            background: var(--card-bg); border: 1px solid var(--secondary-color);
+            padding: 10px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+        }
+
+        footer {
+            margin-top: 50px; padding: 40px; text-align: center;
+            color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--glass);
+        }
+    </style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="document.body.classList.toggle('light-mode')">🌓</button>
+
+<div id="splash-screen">
+    <div class="splash-text">🐦‍🔥🔮VII</div>
+    <div style="color: var(--secondary-color); margin-top: 20px; letter-spacing: 5px; font-weight: bold;">BY ANTHÔNNYE CRUZ</div>
+</div>
+
+<div id="app-content">
+    <div class="watermark">SEPTEM</div>
+
+    <header>
+        <h1 style="color: var(--secondary-color); font-size: 2.5rem; margin: 0;">SEPTEM PHOENIX 🐦‍🔥🔮 VII</h1>
+        <p style="color: var(--text-muted); font-weight: 300; letter-spacing: 3px;">IDENTIDADE • CONTEÚDO • TECNOLOGIA</p>
+    </header>
+
+    <section>
+        <h2 class="section-title">Nossa Essência</h2>
+        <div class="card">
+            <p><strong>Missão:</strong> "Transformar a essência de pessoas e negócios através da estética, da comunicação e da tecnologia..."</p>
+            <p><strong>Visão:</strong> "Ser reconhecido como um ecossistema multifacetado de criatividade e inovação até 2030."</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Valores Fundamentais</h2>
+        <div class="grid">
+            <div class="card">🔥 <strong>Renascimento:</strong> Evolução constante e superação.</div>
+            <div class="card">💎 <strong>Perfeição:</strong> A busca pelo 7 (Excelência Máxima).</div>
+            <div class="card">👁️ <strong>Visão:</strong> Antecipação de tendências futuras.</div>
+            <div class="card">🌍 <strong>Ancestralidade:</strong> Valorização da história pessoal.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Serviços Oferecidos</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🧵 Estética & Identidade</h3>
+                <p>Design capilar ancestral e consultoria de imagem personalizada.</p>
+            </div>
+            <div class="card">
+                <h3>🎬 Produção de Conteúdo</h3>
+                <p>Estratégia digital e roteirização para criadores e empresas.</p>
+            </div>
+            <div class="card">
+                <h3>💻 Arquitetura de Software</h3>
+                <p>Desenvolvimento de Sites e Apps de alto desempenho.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Compromisso de Excelência</h2>
+        <div class="card card-guarantee">
+            <h3 style="color: var(--secondary-color); margin-top: 0;">🛡️ Garantia de Satisfação Total</h3>
+            <p>Na <strong>Septem Phoenix VII</strong>, a perfeição é o nosso valor fundamental. Se você não ficar plenamente satisfeito com a entrega do serviço contratado, garantimos a <strong>devolução de 100% do valor investido</strong>.</p>
+            <p style="font-size: 0.9rem; font-style: italic; color: var(--text-muted);">*Nosso foco é a sua transformação; se não houver conexão com o resultado, o risco é todo nosso.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Agendamento & Suporte</h2>
+        <div class="card" style="border-top: 4px solid var(--accent);">
+            <p><strong>Dúvidas?</strong> sentemphoenixvii@gmail.com</p>
+            
+            <a href="https://wa.me/5598984922771?text=Olá! Desejo agendar um serviço com a Septem Phoenix 🐦‍🔥🔮 VII." 
+               class="btn btn-schedule">🗓️ Agendar via WhatsApp</a>
+            
+            <a href="https://invoice.infinitepay.io/joo_antnio_gonal/1vYJEwQuat" 
+               target="_blank" class="btn btn-pay">💳 Pagar Taxa de Agendamento</a>
+            
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center;">*A taxa será abatida no valor final do serviço.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Anthônnye Cruz | Septem Phoenix VII © 2026</strong><br>
+        "Onde o misticismo encontra a inovação."</p>
+    </footer>
+</div>
+
+<script>
+    window.addEventListener('load', () => {
+        const splash = document.getElementById('splash-screen');
+        const content = document.getElementById('app-content');
+        
+        setTimeout(() => {
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                content.style.display = 'block';
+            }, 800);
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>
